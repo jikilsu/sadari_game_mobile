@@ -1,0 +1,529 @@
+:root {
+    --primary-color: #ff6b6b;
+    --secondary-color: #4ecdc4;
+    --accent-color: #ffe66d;
+    --text-color: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Noto Sans KR', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: #1a1a2e;
+    background-color: #1a1a2e;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+.background-overlay {
+    display: none;
+}
+
+/* Responsive 16:9 Container */
+.game-container {
+    background: var(--glass-bg);
+    background-image: url('background.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+    /* 16:9 Aspect Ratio Logic */
+    width: 100vw;
+    height: 56.25vw;
+    /* 100 * 9 / 16 */
+    max-height: 100vh;
+    max-width: 177.78vh;
+    /* 100 * 16 / 9 */
+    aspect-ratio: 16 / 9;
+
+    position: relative;
+    /* For absolute positioning of children */
+    overflow: hidden;
+    /* Prevent scrolling within frame */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content remove, use absolute positioning or relative percentages */
+}
+
+/* Header - Top 25% */
+.game-header {
+    position: absolute;
+    top: 25%;
+    width: 100%;
+    text-align: center;
+    z-index: 20;
+    transition: all 0.5s ease;
+}
+
+.game-header.hidden {
+    opacity: 0;
+    pointer-events: none;
+    top: -100px;
+    /* Accessibly hide */
+}
+
+.game-header h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 4vw, 3.5rem);
+    /* Responsive font size */
+    font-weight: 900;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Round 12: Moved UP per User Request (Header 20%, Input 10%) */
+.game-header {
+    position: absolute;
+    top: 20%;
+    /* Moved UP from 26% to 20% */
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+}
+
+.title {
+    font-family: 'Press Start 2P', cursive;
+    /* Retro font */
+    font-size: clamp(0.7rem, 2vw, 1.5rem);
+    /* Further Reduced */
+    color: #ffd700;
+    /* Gold */
+    text-shadow: 4px 4px #000;
+    letter-spacing: 2px;
+}
+
+/* Phase Container */
+.phase {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* SETUP PHASE: Start below lowered header */
+#setup-phase {
+    justify-content: flex-start;
+    padding-top: 25%;
+    /* Round 12: Moved UP to 25% (was 31%) */
+}
+
+#setup-phase .input-group {
+    margin-top: 0;
+    /* Remove extra margin, handled by padding */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+#setup-phase label {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: #8B4513;
+    font-weight: bold;
+    display: block;
+}
+
+#setup-phase input {
+    width: 100px;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+}
+
+#btn-apply {
+    margin-top: 1.5rem;
+    padding: 0.8rem 3rem;
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    background: #ff6b6b;
+    color: white;
+    border-radius: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#btn-apply:hover {
+    background: #ee5253;
+    transform: scale(1.05);
+}
+
+
+/* INPUT PHASE: Moved UP to 10% for KEYBOARD SAFETY */
+#input-phase {
+    justify-content: flex-start;
+    padding-top: 10%;
+    /* Round 12: Moved UP to 10% (was 20%) */
+}
+
+.details-container {
+    width: 90%;
+    height: 70%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.row-container {
+    display: flex;
+    flex-wrap: wrap;
+    /* Allow wrapping */
+    justify-content: center;
+    gap: 8px;
+    /* Slightly tighter gap for 18 ppl */
+    width: 100%;
+}
+
+/* Fixed width 60px inputs */
+.row-container input {
+    width: 60px !important;
+    min-width: 60px;
+    max-width: 60px;
+    padding: 5px;
+    font-size: 0.8rem;
+    height: 30px;
+    border-radius: 5px;
+}
+
+.ladder-placeholder {
+    display: flex;
+    /* Show separator */
+    justify-content: center;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+    /* Round 9: Reduced Gap (was 3rem) */
+}
+
+#btn-start {
+    /* Adjust for new container position */
+    transform: translateY(-2rem);
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    background: #ff6b6b;
+    /* Salmon Red */
+    color: white;
+    border-radius: 25px;
+    /* Rounded corners */
+    padding: 0.8rem 3rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#btn-start:hover {
+    background: #ee5253;
+    /* REMOVE Jitter/Moving error */
+}
+
+
+/* GAME PHASE */
+#game-phase {
+    /* No flex centering, using absolute positions */
+    display: block;
+}
+
+.game-board {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Updated Top Position: 20% */
+.players-top {
+    position: absolute;
+    top: 20%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+    padding: 0 2%;
+    /* Add side padding */
+}
+
+.player-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    /* Width will be calculated by JS or Flex, but we want centered alignment */
+    flex: 1;
+    /* Distribute space evenly */
+    max-width: 60px;
+    /* Optional cap, but must allow fitting 20 */
+}
+
+/* Uniform styling for Game Tags/Buttons */
+.go-btn,
+.name-tag,
+.result-tag {
+    width: 100%;
+    /* Fill wrapper */
+    min-width: 0;
+    /* Allow shrinking */
+    padding: 4px 0;
+    font-size: 0.75rem;
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.go-btn {
+    background: #f1c40f;
+    /* Yellow/Gold */
+    border: none;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 2px;
+}
+
+.name-tag {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* Bottom Results - Moved UP to 25% to clear Reset/Copyright */
+.results-bottom {
+    position: absolute;
+    bottom: 25%;
+    /* Round 6: Up to 25% (was 20%) */
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
+    padding: 0 2%;
+}
+
+.result-tag {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 0;
+}
+
+/* Canvas - Between Top 20% and Bottom Results */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#btn-reset {
+    position: absolute;
+    bottom: 16%;
+    /* Round 6: Up to 16% (was 10%) to clear Copyright */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+    padding: 0.6rem 2.5rem;
+    background: #ff6b6b;
+    /* Reset Phase: Red, same as Start Button */
+    color: white;
+    border-radius: 25px;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    /* Removed 'transition' that might cause jitter on active */
+}
+
+#btn-reset:hover {
+    background: #ee5253;
+    /* transform: scale(1.05); REMOVED scale to prevent "moving error" */
+}
+
+/* Copyright Footer */
+.copyright-footer {
+    position: absolute;
+    bottom: 10%;
+    width: 100%;
+    text-align: center;
+    color: #f1c40f;
+    /* Light Gold */
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    /* Small but readable */
+    z-index: 5;
+    /* Below buttons */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    font-family: sans-serif;
+    opacity: 0.9;
+}
+
+/* Copyright Footer */
+#copyright-footer {
+    position: absolute;
+    bottom: 1%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.8rem;
+    color: var(--secondary-color);
+    opacity: 0.7;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+.game-container.bottom-align #copyright-footer {
+    display: none;
+    /* Hide in game phase if needed, or keep at very bottom */
+}
+
+
+/* Modal & Misc */
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+.modal {
+    position: fixed;
+    /* Keep fixed to viewport */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: #fff;
+    color: #333;
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    min-width: 300px;
+}
+
+/* BGM Toggle */
+.bgm-toggle-btn {
+    /* Keep existing fixed positioning */
+}
+
+/* Mobile Tweaks if needed specifically */
+@media (max-width: 768px) {
+    .row-container {
+        gap: 5px;
+    }
+
+    .row-container input {
+        width: 50px !important;
+        /* Slightly smaller on very small screens? No, user said 60px */
+        width: 60px !important;
+    }
+}
+
+
+/* BGM Toggle Button - Outside game container */
+.bgm-toggle-btn {
+    position: fixed;
+    /* Fixed to viewport, not game container */
+    bottom: 1.5rem;
+    right: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    background: rgba(78, 205, 196, 0.2);
+    /* Secondary color with transparency */
+    border: 2px solid rgba(78, 205, 196, 0.5);
+    border-radius: 50px;
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+    transition: all 0.3s ease;
+    z-index: 1001;
+    /* Higher z-index to be above everything */
+    cursor: pointer;
+}
+
+.bgm-toggle-btn:hover {
+    background: rgba(78, 205, 196, 0.3);
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.5);
+}
+
+.bgm-toggle-btn:active {
+    transform: translateY(0);
+}
+
+.bgm-toggle-btn .music-icon {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    transition: transform 0.3s ease;
+}
+
+.bgm-toggle-btn:hover .music-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.bgm-toggle-btn.off {
+    background: rgba(255, 107, 107, 0.2);
+    /* Primary color with transparency */
+    border-color: rgba(255, 107, 107, 0.5);
+    color: var(--primary-color);
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.bgm-toggle-btn.off:hover {
+    background: rgba(255, 107, 107, 0.3);
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+}
+
+.bgm-toggle-btn .bgm-status {
+    font-family: var(--font-heading);
+    letter-spacing: 0.5px;
+}
+
+/* Animation for button state change */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.bgm-toggle-btn.toggling {
+    animation: pulse 0.3s ease;
+}
